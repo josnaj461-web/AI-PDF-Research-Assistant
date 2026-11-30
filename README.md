@@ -102,4 +102,4 @@ When deploying to Streamlit Cloud, add your API key through the **Secrets** pane
 
 ## 👨‍💻 Author
 
-Built by **Justin John**
+Built by **Josna John**
