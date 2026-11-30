@@ -181,12 +181,12 @@ uploaded_file = st.file_uploader("Choose a PDF file", type=["pdf"])
 
 if uploaded_file is not None:
 
-    # File size check — warn if large, block if > 50 MB
+    # File size check — warn if large, block if > 200 MB
     file_size_mb = uploaded_file.size / (1024 * 1024)
-    if file_size_mb > 50:
-        st.error(f"⚠️ File too large ({file_size_mb:.1f} MB). Please upload a PDF under 50 MB for best performance.")
+    if file_size_mb > 200:
+        st.error(f"⚠️ File too large ({file_size_mb:.1f} MB). Please upload a PDF under 200 MB.")
         st.stop()
-    elif file_size_mb > 20:
+    elif file_size_mb > 50:
         st.warning(f"📦 Large file detected ({file_size_mb:.1f} MB). Processing may take a moment...")
 
     if uploaded_file.name != st.session_state.pdf_name:
