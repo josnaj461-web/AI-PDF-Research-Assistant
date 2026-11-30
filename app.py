@@ -159,7 +159,7 @@ def get_gemini_client():
     return genai.Client(api_key=api_key)
 
 client = get_gemini_client()
-MODEL = "gemini-2.5-flash-lite-preview-06-17"
+MODEL = "gemini-2.5-flash"
 
 # --------------------------------
 # SESSION STATE
