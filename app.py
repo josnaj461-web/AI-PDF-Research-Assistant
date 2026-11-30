@@ -181,12 +181,20 @@ uploaded_file = st.file_uploader("Choose a PDF file", type=["pdf"])
 
 if uploaded_file is not None:
 
+    # File size check — warn if large, block if > 50 MB
+    file_size_mb = uploaded_file.size / (1024 * 1024)
+    if file_size_mb > 50:
+        st.error(f"⚠️ File too large ({file_size_mb:.1f} MB). Please upload a PDF under 50 MB for best performance.")
+        st.stop()
+    elif file_size_mb > 20:
+        st.warning(f"📦 Large file detected ({file_size_mb:.1f} MB). Processing may take a moment...")
+
     if uploaded_file.name != st.session_state.pdf_name:
         with st.spinner("Reading and processing your PDF..."):
             try:
                 uploaded_file.seek(0)
                 text = extract_text_from_pdf(uploaded_file)
-                st.session_state.pdf_text = text[:50000]
+                st.session_state.pdf_text = text
                 st.session_state.pdf_name = uploaded_file.name
                 st.session_state.chat_history = []
                 st.session_state.summary = ""
